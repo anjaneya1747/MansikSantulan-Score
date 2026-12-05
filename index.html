@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MansikSantulan — Mental Wellness Score</title>
+  <meta name="description" content="MansikSantulan estimates a student's mental health score from digital lifestyle habits using a machine learning model." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= PAGE LOADER ================= -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="breath">
+      <span class="breath__ring"></span>
+      <span class="breath__ring"></span>
+      <span class="breath__core"></span>
+    </div>
+    <p class="page-loader__text">Take a deep breath…</p>
+  </div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Decorative background blobs (parallax) -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob--1" data-parallax="0.15"></span>
+    <span class="blob blob--2" data-parallax="-0.1"></span>
+    <span class="blob blob--3" data-parallax="0.08"></span>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <nav class="navbar__inner container" aria-label="Main navigation">
+      <a href="#home" class="brand" data-nav>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4c-4.5 4-7 8-7 12a7 7 0 0 0 14 0c0-4-2.5-8-7-12Z" fill="currentColor" opacity=".9"/><circle cx="16" cy="17" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand__name">Mansik<span>Santulan</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-nav>Home</a></li>
+        <li><a href="#about" class="nav-link" data-nav>About</a></li>
+        <li><a href="#assessment" class="nav-link" data-nav>Assessment</a></li>
+        <li class="nav-links__cta"><a href="#assessment" class="btn btn--primary btn--sm" data-nav>Start now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="pill reveal"><span class="pill__dot"></span> ML-powered wellness insight</span>
+          <h1 class="hero__title reveal" data-delay="1">
+            Understand Your <em>Digital Lifestyle.</em><br />
+            Discover Your <em class="grad-text">Mental Wellness.</em>
+          </h1>
+          <p class="hero__lead reveal" data-delay="2">
+            MansikSantulan looks at how you use social media, how much you sleep, study and move,
+            and how stressed you feel — then uses a trained machine learning model to estimate
+            your mental health score in under a minute.
+          </p>
+          <div class="hero__actions reveal" data-delay="3">
+            <a href="#assessment" class="btn btn--primary btn--lg" data-nav>
+              Check Your Mental Health Score
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#about" class="btn btn--ghost btn--lg" data-nav>How it works</a>
+          </div>
+          <ul class="hero__stats reveal" data-delay="4">
+            <li><strong data-count="5000">0</strong><span>student records trained on</span></li>
+            <li><strong data-count="12">0</strong><span>lifestyle signals analysed</span></li>
+            <li><strong data-count="4">0</strong><span>quick steps</span></li>
+          </ul>
+        </div>
+
+        <!-- CSS-based hero illustration with mouse parallax -->
+        <div class="hero__visual reveal" data-delay="2" id="heroVisual" aria-hidden="true">
+          <div class="orbit orbit--outer" data-depth="10"></div>
+          <div class="orbit orbit--inner" data-depth="18"></div>
+
+          <div class="hero-orb" data-depth="25">
+            <div class="hero-orb__glow"></div>
+            <svg class="hero-orb__ring" viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#7dd3fc" />
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="80" class="hero-orb__track" />
+              <circle cx="100" cy="100" r="80" class="hero-orb__bar" />
+            </svg>
+            <div class="hero-orb__label">
+              <span>Wellness</span>
+              <strong>Balance</strong>
+            </div>
+          </div>
+
+          <div class="float-card float-card--sleep" data-depth="45">
+            <span class="float-card__icon">🌙</span>
+            <div><small>Sleep</small><strong>7.5 hrs</strong></div>
+          </div>
+          <div class="float-card float-card--screen" data-depth="35">
+            <span class="float-card__icon">📱</span>
+            <div><small>Screen time</small><strong>4.2 hrs</strong></div>
+          </div>
+          <div class="float-card float-card--move" data-depth="55">
+            <span class="float-card__icon">🏃</span>
+            <div><small>Activity</small><strong>1.5 hrs</strong></div>
+          </div>
+          <div class="float-card float-card--wave" data-depth="30">
+            <svg viewBox="0 0 120 36" class="wave-line"><path d="M0 18 Q 10 4 20 18 T 40 18 T 60 18 T 80 18 T 100 18 T 120 18" /></svg>
+            <small>Mood rhythm</small>
+          </div>
+
+          <span class="spark spark--1" data-depth="60"></span>
+          <span class="spark spark--2" data-depth="40"></span>
+          <span class="spark spark--3" data-depth="70"></span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" data-nav aria-label="Scroll to About section">
+        <span class="scroll-cue__mouse"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow reveal">About the project</span>
+          <h2 class="section-title reveal" data-delay="1">Your habits tell a story. <em>We help you read it.</em></h2>
+          <p class="section-sub reveal" data-delay="2">
+            MansikSantulan (मानसिक संतुलन — “mental balance”) is a student project that estimates
+            a mental health score from everyday digital and lifestyle habits. It is a reflection tool,
+            not a diagnosis.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <article class="info-card tilt reveal" data-delay="1">
+            <div class="info-card__icon info-card__icon--lav">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" /><path d="M12 7v5l3 3" /><path d="M17 3h4v4" /></svg>
+            </div>
+            <h3>What it does</h3>
+            <p>You answer a short 4-step questionnaire about yourself, your social media use, your daily routine and your stress level. The answers are sent to a FastAPI server where a trained model returns an estimated score.</p>
+          </article>
+
+          <article class="info-card tilt reveal" data-delay="2">
+            <div class="info-card__icon info-card__icon--blue">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg>
+            </div>
+            <h3>Why digital habits matter</h3>
+            <p>How long we spend on our phones, how often we unlock them and what we use them for shape our attention, sleep and mood. Looking at these patterns side-by-side can make them easier to notice.</p>
+          </article>
+
+          <article class="info-card tilt reveal" data-delay="3">
+            <div class="info-card__icon info-card__icon--mint">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7" /></svg>
+            </div>
+            <h3>How machine learning helps</h3>
+            <p>A Random Forest regression model learned patterns from 5,000 anonymised student records. Given your inputs, it combines the predictions of many decision trees to estimate a score — a statistical estimate, not a clinical measure.</p>
+          </article>
+        </div>
+
+        <!-- How it works timeline -->
+        <div class="how reveal">
+          <h3 class="how__title">How it works</h3>
+          <ol class="how__steps">
+            <li><span class="how__num">1</span><div><strong>Share your habits</strong><p>Fill in four short steps — it takes about a minute.</p></div></li>
+            <li><span class="how__num">2</span><div><strong>Model analyses</strong><p>Your inputs are encoded and scored by the trained model.</p></div></li>
+            <li><span class="how__num">3</span><div><strong>See your estimate</strong><p>Get your score with context about what it does and doesn't mean.</p></div></li>
+          </ol>
+        </div>
+
+        <!-- Balance pillars -->
+        <div class="pillars">
+          <h3 class="pillars__title reveal">Four pillars of a balanced day</h3>
+          <div class="pillars__grid">
+            <article class="pillar reveal" data-delay="1">
+              <span class="pillar__emoji">📵</span>
+              <h4>Mindful screen time</h4>
+              <p>Breaks from scrolling give your attention a chance to reset.</p>
+            </article>
+            <article class="pillar reveal" data-delay="2">
+              <span class="pillar__emoji">😴</span>
+              <h4>Consistent sleep</h4>
+              <p>Regular, sufficient sleep supports focus, memory and mood.</p>
+            </article>
+            <article class="pillar reveal" data-delay="3">
+              <span class="pillar__emoji">🚴</span>
+              <h4>Physical activity</h4>
+              <p>Even short walks or stretches add energy to a long study day.</p>
+            </article>
+            <article class="pillar reveal" data-delay="4">
+              <span class="pillar__emoji">📚</span>
+              <h4>Sustainable study</h4>
+              <p>Steady, focused study sessions beat last-minute marathons.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ASSESSMENT ================= -->
+    <section class="section assessment" id="assessment">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow reveal">Assessment</span>
+          <h2 class="section-title reveal" data-delay="1">Let’s check in with <em>you.</em></h2>
+          <p class="section-sub reveal" data-delay="2">Four short steps. Answer honestly — there are no right or wrong answers.</p>
+        </header>
+
+        <div class="assess-card reveal" data-delay="2" id="assessCard">
+          <!-- Progress indicator -->
+          <div class="stepper" aria-label="Assessment progress">
+            <div class="stepper__track"><div class="stepper__fill" id="stepperFill"></div></div>
+            <ol class="stepper__list">
+              <li class="stepper__item active" data-step-dot="0">
+                <span class="stepper__dot"><span class="stepper__num">1</span><svg class="stepper__check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+                <span class="stepper__label">Personal</span>
+              </li>
+              <li class="stepper__item" data-step-dot="1">
+                <span class="stepper__dot"><span class="stepper__num">2</span><svg class="stepper__check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+                <span class="stepper__label">Social media</span>
+              </li>
+              <li class="stepper__item" data-step-dot="2">
+                <span class="stepper__dot"><span class="stepper__num">3</span><svg class="stepper__check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+                <span class="stepper__label">Lifestyle</span>
+              </li>
+              <li class="stepper__item" data-step-dot="3">
+                <span class="stepper__dot"><span class="stepper__num">4</span><svg class="stepper__check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+                <span class="stepper__label">Wellness</span>
+              </li>
+            </ol>
+            <p class="stepper__meta"><span id="stepCounter">Step 1 of 4</span><span id="stepPercent">0% complete</span></p>
+          </div>
+
+          <form id="assessmentForm" novalidate>
+            <!-- ---------- STEP 1 : PERSONAL ---------- -->
+            <fieldset class="step active" data-step="0">
+              <legend class="step__title"><span class="step__emoji">👤</span> Personal information</legend>
+              <p class="step__hint">A few basics to give the model context.</p>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="age" class="field__label">Age
+                    <span class="tip" tabindex="0" data-tip="Your age in years (10–100). The model was trained mostly on students aged 18–24.">i</span>
+                  </label>
+                  <div class="input-wrap">
+                    <input type="number" id="age" name="Age" class="input" placeholder="e.g. 21" min="10" max="100" step="1" inputmode="numeric" />
+                    <span class="input-wrap__suffix">years</span>
+                  </div>
+                  <p class="field__error" data-error-for="age"></p>
+                </div>
+
+                <div class="field">
+                  <label for="country" class="field__label">Country
+                    <span class="tip" tabindex="0" data-tip="Pick from the list or type your country. Countries outside the model's top-10 list are grouped as “Other”.">i</span>
+                  </label>
+                  <!-- Custom searchable dropdown (works the same in every browser) -->
+                  <div class="combo" id="countryCombo">
+                    <div class="input-wrap">
+                      <input type="text" id="country" name="Country" class="input" placeholder="Select or type… e.g. India"
+                        autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="countryList" />
+                      <button type="button" class="combo__toggle" id="countryToggle" tabindex="-1" aria-label="Show country list">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                      </button>
+                    </div>
+                    <ul class="combo__list" id="countryList" role="listbox" aria-label="Countries"></ul>
+                  </div>
+                  <p class="field__error" data-error-for="country"></p>
+                </div>
+              </div>
+
+              <div class="field" role="radiogroup" aria-labelledby="genderLabel">
+                <span class="field__label" id="genderLabel">Gender
+                  <span class="tip" tabindex="0" data-tip="Choose the option you identify with.">i</span>
+                </span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="Gender" value="Male" /><span>♂ Male</span></label>
+                  <label class="chip"><input type="radio" name="Gender" value="Female" /><span>♀ Female</span></label>
+                  <label class="chip"><input type="radio" name="Gender" value="Other" /><span>⚧ Other</span></label>
+                </div>
+                <p class="field__error" data-error-for="Gender"></p>
+              </div>
+
+              <div class="field" role="radiogroup" aria-labelledby="academicLabel">
+                <span class="field__label" id="academicLabel">Academic level
+                  <span class="tip" tabindex="0" data-tip="Your current level of study.">i</span>
+                </span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="Academic_Level" value="High School" /><span>🏫 High School</span></label>
+                  <label class="chip"><input type="radio" name="Academic_Level" value="Undergraduate" /><span>🎓 Undergraduate</span></label>
+                  <label class="chip"><input type="radio" name="Academic_Level" value="Graduate" /><span>📜 Graduate</span></label>
+                </div>
+                <p class="field__error" data-error-for="Academic_Level"></p>
+              </div>
+            </fieldset>
+
+            <!-- ---------- STEP 2 : SOCIAL MEDIA ---------- -->
+            <fieldset class="step" data-step="1">
+              <legend class="step__title"><span class="step__emoji">📱</span> Social media habits</legend>
+              <p class="step__hint">Think about a typical day over the last few weeks.</p>
+
+              <div class="field" role="radiogroup" aria-labelledby="platformLabel">
+                <span class="field__label" id="platformLabel">Most used platform
+                  <span class="tip" tabindex="0" data-tip="The app you spend the most time on.">i</span>
+                </span>
+                <div class="chips chips--grid" id="platformChips"><!-- filled by script.js --></div>
+                <p class="field__error" data-error-for="Most_Used_Platform"></p>
+              </div>
+
+              <div class="field" role="radiogroup" aria-labelledby="purposeLabel">
+                <span class="field__label" id="purposeLabel">Main purpose of use
+                  <span class="tip" tabindex="0" data-tip="Why you mostly open social media.">i</span>
+                </span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="Purpose_Of_Use" value="Networking" /><span>🤝 Networking</span></label>
+                  <label class="chip"><input type="radio" name="Purpose_Of_Use" value="Education" /><span>📖 Education</span></label>
+                  <label class="chip"><input type="radio" name="Purpose_Of_Use" value="Entertainment" /><span>🎬 Entertainment</span></label>
+                  <label class="chip"><input type="radio" name="Purpose_Of_Use" value="News" /><span>📰 News</span></label>
+                </div>
+                <p class="field__error" data-error-for="Purpose_Of_Use"></p>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="usage" class="field__label">Average daily usage
+                    <span class="tip" tabindex="0" data-tip="Hours per day on social media (0–24). Your phone's Screen Time / Digital Wellbeing settings show this.">i</span>
+                  </label>
+                  <div class="range-field">
+                    <input type="range" class="range" id="usageRange" min="0" max="24" step="0.5" value="4" data-sync="usage" aria-label="Average daily usage slider" />
+                    <div class="input-wrap input-wrap--compact">
+                      <input type="number" id="usage" name="Avg_Daily_Usage_Hours" class="input" min="0" max="24" step="0.1" value="4" inputmode="decimal" />
+                      <span class="input-wrap__suffix">hrs</span>
+                    </div>
+                  </div>
+                  <p class="field__error" data-error-for="usage"></p>
+                </div>
+
+                <div class="field">
+                  <label for="unlocks" class="field__label">Daily phone unlocks
+                    <span class="tip" tabindex="0" data-tip="How many times you unlock your phone per day. Most phones track “pickups” in their wellbeing settings.">i</span>
+                  </label>
+                  <div class="input-wrap stepper-input">
+                    <button type="button" class="stepper-input__btn" data-step-target="unlocks" data-step-by="-5" aria-label="Decrease unlocks by 5">−</button>
+                    <input type="number" id="unlocks" name="Daily_Unlocks" class="input" placeholder="e.g. 80" min="0" max="1000" step="1" inputmode="numeric" />
+                    <button type="button" class="stepper-input__btn" data-step-target="unlocks" data-step-by="5" aria-label="Increase unlocks by 5">+</button>
+                  </div>
+                  <p class="field__error" data-error-for="unlocks"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ---------- STEP 3 : LIFESTYLE ---------- -->
+            <fieldset class="step" data-step="2">
+              <legend class="step__title"><span class="step__emoji">🌿</span> Lifestyle information</legend>
+              <p class="step__hint">Drag the sliders or type exact values. Daily totals can't add up to more than 24 hours.</p>
+
+              <div class="field">
+                <label for="study" class="field__label">📚 Study hours per day
+                  <span class="tip" tabindex="0" data-tip="Time spent studying outside of fun/leisure, including classes and self-study (0–24).">i</span>
+                </label>
+                <div class="range-field">
+                  <input type="range" class="range" id="studyRange" min="0" max="24" step="0.5" value="3" data-sync="study" aria-label="Study hours slider" />
+                  <div class="input-wrap input-wrap--compact">
+                    <input type="number" id="study" name="Study_Hours" class="input" min="0" max="24" step="0.1" value="3" inputmode="decimal" />
+                    <span class="input-wrap__suffix">hrs</span>
+                  </div>
+                </div>
+                <p class="field__error" data-error-for="study"></p>
+              </div>
+
+              <div class="field">
+                <label for="activity" class="field__label">🏃 Physical activity per day
+                  <span class="tip" tabindex="0" data-tip="Walking, sports, gym, yoga, cycling — any movement that raises your heart rate (0–24).">i</span>
+                </label>
+                <div class="range-field">
+                  <input type="range" class="range" id="activityRange" min="0" max="24" step="0.5" value="1" data-sync="activity" aria-label="Physical activity slider" />
+                  <div class="input-wrap input-wrap--compact">
+                    <input type="number" id="activity" name="Physical_Activity_Hours" class="input" min="0" max="24" step="0.1" value="1" inputmode="decimal" />
+                    <span class="input-wrap__suffix">hrs</span>
+                  </div>
+                </div>
+                <p class="field__error" data-error-for="activity"></p>
+              </div>
+
+              <div class="field">
+                <label for="sleep" class="field__label">😴 Sleep per night
+                  <span class="tip" tabindex="0" data-tip="Average hours of actual sleep on a typical night (0–24).">i</span>
+                </label>
+                <div class="range-field">
+                  <input type="range" class="range" id="sleepRange" min="0" max="24" step="0.5" value="7" data-sync="sleep" aria-label="Sleep hours slider" />
+                  <div class="input-wrap input-wrap--compact">
+                    <input type="number" id="sleep" name="Sleep_Hours_Per_Night" class="input" min="0" max="24" step="0.1" value="7" inputmode="decimal" />
+                    <span class="input-wrap__suffix">hrs</span>
+                  </div>
+                </div>
+                <p class="field__error" data-error-for="sleep"></p>
+              </div>
+
+              <!-- Live 24h day-split visual -->
+              <div class="daybar" aria-live="polite">
+                <div class="daybar__track">
+                  <span class="daybar__seg daybar__seg--sleep" id="segSleep"></span>
+                  <span class="daybar__seg daybar__seg--study" id="segStudy"></span>
+                  <span class="daybar__seg daybar__seg--move" id="segMove"></span>
+                  <span class="daybar__seg daybar__seg--screen" id="segScreen"></span>
+                </div>
+                <div class="daybar__legend">
+                  <span><i class="dot dot--sleep"></i>Sleep</span>
+                  <span><i class="dot dot--study"></i>Study</span>
+                  <span><i class="dot dot--move"></i>Activity</span>
+                  <span><i class="dot dot--screen"></i>Social media</span>
+                  <span class="daybar__free" id="freeHours">— hrs free</span>
+                </div>
+              </div>
+              <p class="field__error" data-error-for="lifestyleTotal"></p>
+            </fieldset>
+
+            <!-- ---------- STEP 4 : WELLNESS + REVIEW ---------- -->
+            <fieldset class="step" data-step="3">
+              <legend class="step__title"><span class="step__emoji">💜</span> Mental wellness</legend>
+              <p class="step__hint">How stressed have you generally felt recently?</p>
+
+              <div class="field" role="radiogroup" aria-labelledby="stressLabel">
+                <span class="field__label" id="stressLabel">Stress level
+                  <span class="tip" tabindex="0" data-tip="Your overall sense of stress over the past few weeks.">i</span>
+                </span>
+                <div class="stress-scale">
+                  <label class="stress-opt stress-opt--low"><input type="radio" name="Stress_Level" value="Low" /><span><b>😌</b>Low</span></label>
+                  <label class="stress-opt stress-opt--med"><input type="radio" name="Stress_Level" value="Medium" /><span><b>🙂</b>Medium</span></label>
+                  <label class="stress-opt stress-opt--high"><input type="radio" name="Stress_Level" value="High" /><span><b>😟</b>High</span></label>
+                  <label class="stress-opt stress-opt--vhigh"><input type="radio" name="Stress_Level" value="Very High" /><span><b>😣</b>Very High</span></label>
+                </div>
+                <p class="field__error" data-error-for="Stress_Level"></p>
+              </div>
+
+              <div class="review">
+                <div class="review__head">
+                  <h4>Review your answers</h4>
+                  <span class="review__note">Click any card to edit</span>
+                </div>
+                <div class="review__grid" id="reviewGrid"><!-- filled by script.js --></div>
+              </div>
+
+              <!-- API error box -->
+              <div class="alert" id="apiError" role="alert" hidden>
+                <span class="alert__icon">⚠️</span>
+                <div>
+                  <strong id="apiErrorTitle">Something went wrong</strong>
+                  <p id="apiErrorMsg"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Navigation buttons -->
+            <div class="form-nav">
+              <button type="button" class="btn btn--ghost" id="prevBtn" disabled>
+                <svg class="btn__icon btn__icon--left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Previous
+              </button>
+              <button type="button" class="btn btn--primary" id="nextBtn">
+                Next
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="submit" class="btn btn--primary btn--submit" id="submitBtn" hidden>
+                <span class="btn__label">Submit Assessment</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="section results" id="results" hidden>
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">Your results</span>
+          <h2 class="section-title">Here’s your <em>wellness estimate.</em></h2>
+        </header>
+
+        <div class="results-grid">
+          <article class="score-card" id="scoreCard">
+            <div class="score-ring">
+              <svg viewBox="0 0 220 220" class="score-ring__svg">
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" id="scoreGradA" stop-color="#a78bfa" />
+                    <stop offset="100%" id="scoreGradB" stop-color="#7dd3fc" />
+                  </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="94" class="score-ring__track" />
+                <circle cx="110" cy="110" r="94" class="score-ring__bar" id="scoreBar" />
+              </svg>
+              <div class="score-ring__center">
+                <span class="score-ring__value" id="scoreValue">0</span>
+                <span class="score-ring__max" id="scoreMax">/ 10</span>
+              </div>
+            </div>
+            <span class="band" id="scoreBand">—</span>
+            <p class="score-card__caption" id="scoreCaption"></p>
+          </article>
+
+          <div class="results-side">
+            <article class="glass-card">
+              <h3>What this number means</h3>
+              <p id="scoreExplain"></p>
+              <div class="scale-legend">
+                <div class="scale-legend__bar"><span class="scale-legend__marker" id="scaleMarker"></span></div>
+                <div class="scale-legend__labels"><span>Lower range</span><span>Mid range</span><span>Higher range</span></div>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <h3>Your day at a glance</h3>
+              <div class="snapshot" id="snapshot"><!-- filled by script.js --></div>
+            </article>
+
+            <aside class="disclaimer">
+              <span class="disclaimer__icon">ℹ️</span>
+              <p><strong>This is an ML-generated estimate, not a clinical diagnosis.</strong>
+                The score comes from a statistical model trained on a student survey dataset and can be wrong.
+                It does not detect or diagnose any mental health condition. If you are struggling, please reach out to
+                someone you trust or a qualified professional.</p>
+            </aside>
+
+            <div class="results-actions">
+              <button type="button" class="btn btn--primary" id="retakeBtn">
+                <svg class="btn__icon btn__icon--left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Retake assessment
+              </button>
+              <button type="button" class="btn btn--ghost" id="homeBtn">
+                <svg class="btn__icon btn__icon--left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                Back to home
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="brand brand--small" data-nav>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4c-4.5 4-7 8-7 12a7 7 0 0 0 14 0c0-4-2.5-8-7-12Z" fill="currentColor"/><circle cx="16" cy="17" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand__name">Mansik<span>Santulan</span></span>
+      </a>
+      <p>An educational machine learning project. Not a medical device and not a substitute for professional advice.</p>
+      <p class="footer__copy">© <span id="year"></span> MansikSantulan</p>
+    </div>
+  </footer>
+
+  <!-- ================= PREDICTION LOADER OVERLAY ================= -->
+  <div class="predict-loader" id="predictLoader" role="status" aria-live="polite" hidden>
+    <div class="predict-loader__box">
+      <div class="neuro">
+        <span class="neuro__ring neuro__ring--1"></span>
+        <span class="neuro__ring neuro__ring--2"></span>
+        <span class="neuro__ring neuro__ring--3"></span>
+        <span class="neuro__core">🧠</span>
+      </div>
+      <p class="predict-loader__title">Analysing your patterns</p>
+      <p class="predict-loader__msg" id="loaderMsg">Sending your answers to the model…</p>
+      <div class="predict-loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
