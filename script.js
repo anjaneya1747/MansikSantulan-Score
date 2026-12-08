@@ -7,10 +7,14 @@
 
 /* ---------- 1. Configuration ---------- */
 
-// Address of the FastAPI backend. Change this if you run uvicorn on another host/port.
-// When the page is opened from FastAPI itself (http://127.0.0.1:8000), use that same server;
-// when it is opened from Live Server (port 5500) or as a file, call 127.0.0.1:8000.
-const API_BASE_URL = window.location.port === "8000" ? window.location.origin : "https://mansiksantulan-score.onrender.com/predict";
+// Address of the FastAPI backend.
+// The page is normally served by FastAPI itself (on Render or at http://127.0.0.1:8000),
+// so call the same server it came from. Only when it is opened from Live Server (port 5500)
+// or as a file do we call the local uvicorn on 127.0.0.1:8000.
+const API_BASE_URL =
+  window.location.protocol === "file:" || window.location.port === "5500"
+    ? "http://127.0.0.1:8000"
+    : window.location.origin;
 const PREDICT_URL = `${API_BASE_URL}/predict`;
 const REQUEST_TIMEOUT_MS = 20000;
 
